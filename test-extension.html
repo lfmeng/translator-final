@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>翻译助手测试 - 本地服务器</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            line-height: 1.8;
+            background: #f5f7fa;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid;
+        }
+        .status.success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .status.error {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .status.info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 12px 16px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            font-size: 16px;
+        }
+        .emoji {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+        .test-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        .test-btn:hover {
+            background: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 翻译助手测试页面</h1>
+
+        <div class="status info">
+            <strong>ℹ️ 扩展状态检查：</strong>
+            <div id="extensionStatus">正在检查...</div>
+        </div>
+
+        <div class="status success">
+            <strong>✅ 如果扩展正常工作：</strong>
+            <p>你应该能看到一个紫色的圆形"翻译"按钮，位置在页面右侧（可拖拽）</p>
+        </div>
+
+        <h3>待翻译内容（选中后点击"翻译"按钮）：</h3>
+        <ul>
+            <li><span class="emoji">🐛</span> Bug fixes - Help us squash those pesky issues</li>
+            <li><span class="emoji">✨</span> New features - Add functionality that users will love</li>
+            <li><span class="emoji">🎨</span> UI/UX improvements - Make the interface more intuitive</li>
+            <li><span class="emoji">⚡</span> Performance optimizations - Help us make supermemory faster</li>
+        </ul>
+
+        <h3>其他测试文本：</h3>
+        <p>This is a single line of English text for testing translation.</p>
+        <p>Artificial intelligence is transforming the way we live and work in modern society.</p>
+
+        <h3>调试信息：</h3>
+        <button class="test-btn" onclick="checkExtension()">检查扩展状态</button>
+        <button class="test-btn" onclick="showConsoleLogs()">查看控制台日志</button>
+
+        <div id="debugInfo" style="margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+            <p><strong>调试信息：</strong></p>
+            <ul id="debugList"></ul>
+        </div>
+    </div>
+
+    <script>
+        // 检查扩展是否加载
+        function checkExtension() {
+            const debugList = document.getElementById('debugList');
+            const statusDiv = document.getElementById('extensionStatus');
+            debugList.innerHTML = '';
+
+            // 检查翻译按钮
+            const translateBtn = document.getElementById('en-cn-translate-fixed-btn');
+            if (translateBtn) {
+                debugList.innerHTML += '<li>✅ 找到翻译按钮</li>';
+                statusDiv.innerHTML = '✅ 扩展已正常加载';
+                statusDiv.parentElement.className = 'status success';
+            } else {
+                debugList.innerHTML += '<li>❌ 未找到翻译按钮</li>';
+                statusDiv.innerHTML = '❌ 扩展未加载或加载失败';
+                statusDiv.parentElement.className = 'status error';
+            }
+
+            // 检查CSS
+            const styles = window.getComputedStyle(document.body);
+            debugList.innerHTML += `<li>页面URL: ${window.location.href}</li>`;
+            debugList.innerHTML += `<li>Content scripts已加载: ${document.querySelector('.en-cn-fixed-btn') ? '是' : '否'}</li>`;
+        }
+
+        function showConsoleLogs() {
+            alert('请按 F12 打开开发者工具，查看 Console 标签页中的日志\n\n搜索关键词："🌐 翻译助手" 或 "翻译"');
+        }
+
+        // 页面加载时自动检查
+        window.addEventListener('load', function() {
+            setTimeout(checkExtension, 1000);
+        });
+
+        // 监听DOM变化（按钮可能是动态添加的）
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                if (mutation.addedNodes.length > 0) {
+                    const translateBtn = document.getElementById('en-cn-translate-fixed-btn');
+                    if (translateBtn) {
+                        document.getElementById('extensionStatus').innerHTML = '✅ 扩展已正常加载！';
+                        document.querySelector('.status.info').className = 'status success';
+                        console.log('✅ 检测到翻译按钮已添加');
+                    }
+                }
+            });
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+    </script>
+</body>
+</html>

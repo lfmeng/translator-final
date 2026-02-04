@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>悬浮按钮测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            line-height: 2;
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+        }
+        .test-area {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .instruction {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        p {
+            font-size: 16px;
+            margin: 15px 0;
+        }
+        .highlight {
+            background: yellow;
+            padding: 2px 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 悬浮翻译按钮测试</h1>
+
+    <div class="instruction">
+        <strong>测试步骤：</strong><br>
+        1. 用鼠标选中下面的英文文本<br>
+        2. 应该会看到一个紫色的"翻译"按钮出现在选中文本旁边<br>
+        3. 点击"翻译"按钮，会显示中文翻译
+    </div>
+
+    <div class="test-area">
+        <p>Hello world, this is a simple test.</p>
+
+        <p>Select this text to see the translate button.</p>
+
+        <p style="color: blue;">You can select any English text on this page.</p>
+
+        <p><span class="highlight">JavaScript is awesome</span> for web development.</p>
+
+        <p style="font-size: 20px;">Try selecting this larger text too.</p>
+
+        <p>The quick brown fox jumps over the lazy dog.</p>
+    </div>
+
+    <div style="margin-top: 30px; padding: 15px; background: #fff3cd; border-radius: 8px;">
+        <strong>调试提示：</strong><br>
+        打开浏览器控制台（按 F12），查看是否有 🌐、📝、🎯 等图标的日志输出。
+    </div>
+</body>
+</html>

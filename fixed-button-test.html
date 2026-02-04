@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>固定按钮测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            line-height: 2;
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+        }
+        .instruction {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        .instruction h3 {
+            margin-top: 0;
+            color: #0066cc;
+        }
+        .instruction ol {
+            margin-left: 20px;
+        }
+        .instruction li {
+            margin-bottom: 10px;
+        }
+        .test-area {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        p {
+            font-size: 16px;
+            margin: 15px 0;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 固定可拖拽翻译按钮测试</h1>
+
+    <div class="instruction">
+        <h3>✨ 使用说明</h3>
+        <ol>
+            <li><strong>查找按钮：</strong>页面左下角有一个紫色的圆形"翻译"按钮</li>
+            <li><strong>拖拽调整：</strong>可以拖拽按钮到页面的任意位置（位置会自动保存）</li>
+            <li><strong>使用翻译：</strong>
+                <ul>
+                    <li>用鼠标选中下面的英文文本</li>
+                    <li>点击"翻译"按钮</li>
+                    <li>翻译会显示在选中文本的下方（带紫色背景）</li>
+                </ul>
+            </li>
+        </ol>
+        <p style="color: #666; font-size: 14px;">
+            💡 提示：按钮位置会自动保存，下次访问时保持在相同位置
+        </p>
+    </div>
+
+    <div class="test-area">
+        <h2>英文文本测试区</h2>
+
+        <p>Hello world, this is a test for the translation button.</p>
+
+        <p>Select this English text and click the translate button.</p>
+
+        <p style="color: blue;">JavaScript is a powerful programming language for web development.</p>
+
+        <p>The quick brown fox jumps over the lazy dog.</p>
+
+        <p><span class="highlight">Python</span> is also a great programming language.</p>
+
+        <p style="font-size: 18px;">Try selecting different text sizes.</p>
+
+        <p>Machine learning and artificial intelligence are transforming the world.</p>
+
+        <p>Web development involves HTML, CSS, and JavaScript.</p>
+    </div>
+
+    <div style="margin-top: 30px; padding: 15px; background: #d4edda; border-radius: 8px; border-left: 4px solid #28a745;">
+        <strong>✅ 预期效果：</strong><br>
+        翻译会像自动翻译一样，在原英文下方显示，带紫色渐变背景和白色文字。
+    </div>
+</body>
+</html>

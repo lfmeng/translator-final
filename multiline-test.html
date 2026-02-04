@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多行翻译测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        p {
+            color: #333;
+            font-size: 16px;
+            margin: 15px 0;
+        }
+        .tip {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .test-section {
+            border: 2px dashed #ccc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #764ba2;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 多行翻译定位测试</h1>
+
+    <div class="tip">
+        <strong>💡 测试说明：</strong><br>
+        1. 点击"翻译"按钮，选中下方文本进行翻译<br>
+        2. 翻译应该出现在选中文本的下方，而不是在选区中间<br>
+        3. 特别测试跨段落的多行选区
+    </div>
+
+    <div class="test-section">
+        <h3>测试 1：单行文本</h3>
+        <p>This is a single line of English text for testing.</p>
+    </div>
+
+    <div class="test-section">
+        <h3>测试 2：多行文本（同一段落）</h3>
+        <p>This is the first line of English text for testing multi-line selection and translation functionality. This is the second line that continues the content.</p>
+    </div>
+
+    <div class="test-section">
+        <h3>测试 3：跨段落多行文本</h3>
+        <p>This is the first paragraph with English text for testing.</p>
+        <p>This is the second paragraph that should be included in the selection.</p>
+        <p>This is the third paragraph to complete the multi-paragraph test.</p>
+    </div>
+
+    <div class="test-section">
+        <h3>测试 4：列表中的多行文本</h3>
+        <ul>
+            <li>First item in the list with English content</li>
+            <li>Second item that continues the test</li>
+            <li>Third item to complete multi-line selection</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h3>测试 5：包含格式化的多行文本</h3>
+        <p>This is <strong>bold text</strong> and this is <em>italic text</em> for testing.</p>
+        <p>Another paragraph with <span style="color: blue;">colored text</span> and formatting.</p>
+    </div>
+
+    <div class="test-section">
+        <h3>测试 6：长段落多行选区</h3>
+        <p>
+            Artificial intelligence is transforming the way we live and work. Machine learning algorithms are becoming increasingly sophisticated. Natural language processing enables computers to understand human language. Computer vision allows machines to interpret visual information. These technologies are advancing rapidly.
+        </p>
+    </div>
+</body>
+</html>

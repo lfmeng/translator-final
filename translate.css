@@ -1,0 +1,258 @@
+/* 英中翻译助手样式 - 固定可拖拽按钮版本 */
+
+/* ===== 固定翻译按钮样式 ===== */
+.en-cn-fixed-btn {
+  position: fixed;
+  z-index: 999999;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff !important;
+  border: none;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: move;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  text-align: center;
+  line-height: 60px;
+  user-select: none;
+  transition: all 0.3s ease;
+  animation: btnFadeIn 0.5s ease-out;
+}
+
+.en-cn-fixed-btn:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+  transform: scale(1.1);
+}
+
+.en-cn-fixed-btn:active {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+
+/* ===== 自动翻译的样式 ===== */
+.en-cn-translation {
+  display: block;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.6;
+  margin-top: 6px;
+  margin-bottom: 4px;
+  padding: 8px 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border-left: 4px solid #8b9fff;
+  border-radius: 6px;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease-in;
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.en-cn-translation:hover {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%) !important;
+  box-shadow: 0 3px 10px rgba(102, 126, 234, 0.4);
+  transform: translateY(-2px);
+  transition: all 0.2s ease;
+}
+
+/* ===== 列表中的翻译样式 ===== */
+.en-cn-translation-li {
+  padding: 12px 16px;
+  margin: 8px 0;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border-left: 4px solid #667eea;
+  border-radius: 8px;
+  list-style-position: inside;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.en-cn-translation-li .en-cn-translation {
+  margin-top: 0;
+  margin-bottom: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+/* ===== 选中翻译按钮样式 ===== */
+.en-cn-translate-btn {
+  position: absolute;
+  z-index: 999999;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff !important;
+  border: none;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  animation: btnFadeIn 0.2s ease-out;
+  transition: all 0.2s ease;
+}
+
+.en-cn-translate-btn:hover {
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.5);
+  transform: translateY(-1px);
+}
+
+.en-cn-translate-btn:active {
+  transform: translateY(0);
+}
+
+/* ===== 选中翻译提示框样式 ===== */
+.en-cn-tooltip {
+  position: absolute;
+  z-index: 999999;
+  max-width: 400px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.4);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+  animation: tooltipFadeIn 0.2s ease-out;
+}
+
+.en-cn-tooltip-text {
+  display: block;
+  color: #ffffff !important;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.6;
+  word-wrap: break-word;
+  padding-right: 25px;
+}
+
+.en-cn-close-btn {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  color: #ffffff !important;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  line-height: 20px;
+  text-align: center;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.en-cn-close-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+.en-cn-loading {
+  display: block;
+  color: #ffffff !important;
+  font-size: 14px;
+  font-style: italic;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes btnFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 为特定元素添加样式调整 */
+p .en-cn-translation,
+div .en-cn-translation {
+  display: block;
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+/* 标题中的翻译 */
+h1 .en-cn-translation,
+h2 .en-cn-translation,
+h3 .en-cn-translation,
+h4 .en-cn-translation,
+h5 .en-cn-translation,
+h6 .en-cn-translation {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #ffffff !important;
+}
+
+/* 在代码块中不显示翻译 */
+code .en-cn-translation,
+pre .en-cn-translation {
+  display: none;
+}
+
+/* 在链接中的翻译样式 */
+a .en-cn-translation {
+  text-decoration: none;
+  pointer-events: none;
+}
+
+/* 小屏幕优化 */
+@media (max-width: 768px) {
+  .en-cn-translation {
+    font-size: 14px !important;
+    padding: 6px 10px;
+    color: #ffffff !important;
+  }
+
+  .en-cn-tooltip {
+    max-width: 300px;
+    padding: 10px 12px;
+  }
+
+  .en-cn-tooltip-text {
+    font-size: 14px;
+  }
+}
+
+/* 暗色主题适配 */
+@media (prefers-color-scheme: dark) {
+  .en-cn-translation {
+    color: #ffffff !important;
+    background: linear-gradient(135deg, #8b5fff 0%, #667eea 100%) !important;
+    border-left-color: #a789ff;
+  }
+}
+
+/* 全局强制白色 */
+span.en-cn-translation,
+span.en-cn-translation *,
+span.en-cn-tooltip-text,
+span[class*="en-cn"] {
+  color: #ffffff !important;
+}
